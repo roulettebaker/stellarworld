@@ -1,0 +1,41 @@
+{
+  "appId": "com.roulettebaker.ethnodesearcher",
+  "productName": "Ethereum Node Searcher",
+  "copyright": "Copyright © 2024 RouletteBaker",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "backend/**/*",
+    "electron/**/*",
+    "node_modules/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "dist/spa",
+      "to": "spa"
+    }
+  ],
+  "win": {
+    "target": {
+      "target": "nsis",
+      "arch": ["x64"]
+    },
+    "icon": "public/icon.ico",
+    "requestedExecutionLevel": "asInvoker",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "verifyUpdateCodeSignature": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "deleteAppDataOnUninstall": true
+  },
+  "publish": null,
+  "compression": "maximum",
+  "removePackageScripts": true
+}

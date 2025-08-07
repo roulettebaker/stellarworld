@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- REMOVED CSP: Allow all connections to ensure Render API works in packaged exe -->
+
+    <!-- Security: Additional security headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta
+      http-equiv="Referrer-Policy"
+      content="strict-origin-when-cross-origin"
+    />
+
+    <!-- App meta information -->
+    <meta
+      name="description"
+      content="Ethereum Node Searcher - Find profitable ETH validator nodes"
+    />
+    <meta name="author" content="RouletteBaker" />
+
+    <title>Ethereum Node Searcher</title>
+
+    <style>
+      /* Ensure no scrollbars are visible */
+      html,
+      body {
+        overflow: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+        background: transparent;
+      }
+
+      /* Prevent text selection in production builds */
+      body.electron-production {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      body.electron-production input,
+      body.electron-production textarea {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <!-- Security: Detect Electron environment and add appropriate classes -->
+    <script>
+      (function () {
+        // Detect if running in Electron
+        if (window.navigator.userAgent.includes("Electron")) {
+          document.body.classList.add("electron-app");
+
+          // Check if it's a packaged/production build
+          if (window.electronAPI || window.process?.versions?.electron) {
+            document.body.classList.add("electron-production");
+          }
+
+          // Disable right-click in production
+          if (document.body.classList.contains("electron-production")) {
+            document.addEventListener("contextmenu", function (e) {
+              e.preventDefault();
+              return false;
+            });
+
+            // Disable text selection via mouse
+            document.addEventListener("selectstart", function (e) {
+              if (
+                e.target.tagName !== "INPUT" &&
+                e.target.tagName !== "TEXTAREA"
+              ) {
+                e.preventDefault();
+                return false;
+              }
+            });
+          }
+        }
+      })();
+    </script>
+
+    <script type="module" src="/client/App.tsx"></script>
+  </body>
+</html>
